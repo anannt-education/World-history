@@ -112,7 +112,7 @@ function PublicHeader() {
                 <NavLinks items={PUBLIC_NAV} onClick={() => setOpen(false)} />
                 <Button
                   className="w-full"
-                  render={<Link href={ctaHref} onClick={() => setOpen(false)} />}
+                  nativeButton={false} render={<Link href={ctaHref} onClick={() => setOpen(false)} />}
                 >
                   {ctaLabel}
                 </Button>
@@ -124,7 +124,7 @@ function PublicHeader() {
         <nav className="hidden md:block" aria-label="Primary">
           <NavLinks items={PUBLIC_NAV} />
         </nav>
-        <Button size="sm" render={<Link href={ctaHref} />}>
+        <Button size="sm" nativeButton={false} render={<Link href={ctaHref} />}>
           {ctaLabel}
         </Button>
       </div>
@@ -223,7 +223,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <header className="border-b border-border">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5">
             <Wordmark href="/" />
-            <Button variant="ghost" size="sm" render={<Link href="/help" />}>
+            <Button variant="ghost" size="sm" nativeButton={false} render={<Link href="/help" />}>
               Help
             </Button>
           </div>
