@@ -52,7 +52,7 @@ export function LandingPage() {
             </p>
             <Button
               className="mt-4"
-              render={<Link href={lesson.path} />}
+              nativeButton={false} render={<Link href={lesson.path} />}
               variant={i === 0 ? "default" : "outline"}
             >
               {i === 0 ? "Start here" : "Open lesson 2"}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { DelayedCheck } from "@/components/review/delayed-check";
 import { Badge } from "@/components/ui/badge";
@@ -7,8 +8,18 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLearner } from "@/lib/store";
 
+// The provider can finish before this page hydrates. Wait for both before
+// showing browser-local dates, saved answers or the personalized queue.
+const subscribe = () => () => {};
+const clientReady = () => true;
+const serverReady = () => false;
+
 export function ReviewPage() {
-  const { state } = useLearner();
+  const { state, ready } = useLearner();
+  const mounted = useSyncExternalStore(subscribe, clientReady, serverReady);
+  if (!mounted || !ready) {
+    return <p role="status">Opening the Boccaccio review…</p>;
+  }
   const open = state.reviewQueue.filter((r) => !r.resolved);
 
   return (
@@ -39,7 +50,7 @@ export function ReviewPage() {
                     <Badge variant="secondary">Fresh targeting</Badge>
                   )}
                   <div className="mt-2">
-                    <Button size="sm" variant="outline" render={<Link href={r.href} />}>
+                    <Button size="sm" variant="outline" nativeButton={false} render={<Link href={r.href} />}>
                       Open this review task
                     </Button>
                   </div>
